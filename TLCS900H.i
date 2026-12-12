@@ -48,16 +48,16 @@ t9gprBank		.req r11
 ;@----------------------------------------------------------------------------
 ;@ TLCS900h EQUs
 ;@----------------------------------------------------------------------------
-	.equ TIMER_BASE_RATE,	16		;@ 1	// Ticks
-
-	.equ TIMER_T1_RATE,		(8 * TIMER_BASE_RATE)
-	.equ TIMER_T4_RATE,		(32 * TIMER_BASE_RATE)
-	.equ TIMER_T16_RATE,	(128 * TIMER_BASE_RATE)
-	.equ TIMER_T256_RATE,	(2048 * TIMER_BASE_RATE)
-
 	.equ T9_HINT_RATE,	515
 	.equ T9CYC_SHIFT,	4
-	.equ T9CYCLE,		1<<T9CYC_SHIFT
+	.equ T9CYCLE,		(1<<T9CYC_SHIFT)
+
+	.equ TIMER_BASE_RATE,	4		;@ 1	// Ticks
+
+	.equ TIMER_T1_RATE,		(1<<(3+T9CYC_SHIFT))
+	.equ TIMER_T4_RATE,		(1<<(5+T9CYC_SHIFT))
+	.equ TIMER_T16_RATE,	(1<<(7+T9CYC_SHIFT))
+	.equ TIMER_T256_RATE,	(1<<(11+T9CYC_SHIFT))
 
 	.equ RegW, 0x01
 	.equ RegA, 0x00

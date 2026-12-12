@@ -1047,18 +1047,16 @@ updateTimers:				;@ r0 = cputicks (515)
 	beq timer0End
 t0c0:							;@ TIMER0 case 0
 t0c2:
-	cmp r1,#0x02
-	movmi r0,#TIMER_T1_RATE		;@ TIMER0 case 1
-	moveq r0,#TIMER_T4_RATE		;@ TIMER0 case 2
-	movhi r0,#TIMER_T16_RATE	;@ TIMER0 case 3
+	mov r1,r1,lsl#1
+	add r1,r1,#5
+	mov r0,#1
+	mov r0,r0,lsl r1
 	ldr r12,[t9ptr,#tlcsTimerClock]
+	sub r0,r0,#1
 	add r12,r12,r6				;@ r6 = cputicks
-t0c2Loop:
-		cmp r12,r0
-		addpl r2,r2,#1
-		subspl r12,r12,r0
-		bpl t0c2Loop
-		str r12,[t9ptr,#tlcsTimerClock]
+	add r2,r2,r12,lsr r1
+	and r12,r12,r0
+	str r12,[t9ptr,#tlcsTimerClock]
 
 timer0End:
 	ldrb r0,[t9ptr,#tlcsTimerCmp0]
@@ -1085,18 +1083,15 @@ t1c0:							;@ TIMER1 case 0
 		beq timer1End
 
 t1c2:
-	cmp r1,#0x08
-	movmi r0,#TIMER_T1_RATE		;@ TIMER1 case 1
-	moveq r0,#TIMER_T16_RATE	;@ TIMER1 case 2
-	movhi r0,#TIMER_T256_RATE	;@ TIMER1 case 3
+	add r1,r1,#3
+	mov r0,#1
+	mov r0,r0,lsl r1
 	ldr r12,[t9ptr,#tlcsTimerClock+4]
+	sub r0,r0,#1
 	add r12,r12,r6				;@ r6 = cputicks
-t1c2Loop:
-		cmp r12,r0
-		addpl r2,r2,#1
-		subspl r12,r12,r0
-		bpl t1c2Loop
-		str r12,[t9ptr,#tlcsTimerClock+4]
+	add r2,r2,r12,lsr r1
+	and r12,r12,r0
+	str r12,[t9ptr,#tlcsTimerClock+4]
 
 timer1End:
 	ldrb r0,[t9ptr,#tlcsTimerCmp1]
@@ -1120,18 +1115,16 @@ noTimer1:
 	ldrb r2,[t9ptr,#tlcsUpCounter+2]
 
 t2c2:
-	cmp r1,#0x02
-	movmi r0,#TIMER_T1_RATE		;@ TIMER2 case 1
-	moveq r0,#TIMER_T4_RATE		;@ TIMER2 case 2
-	movhi r0,#TIMER_T16_RATE	;@ TIMER2 case 3
+	mov r1,r1,lsl#1
+	add r1,r1,#5
+	mov r0,#1
+	mov r0,r0,lsl r1
 	ldr r12,[t9ptr,#tlcsTimerClock+8]
+	sub r0,r0,#1
 	add r12,r12,r6				;@ r6 = cputicks
-t2c2Loop:
-		cmp r12,r0
-		addpl r2,r2,#1
-		subspl r12,r12,r0
-		bpl t2c2Loop
-		str r12,[t9ptr,#tlcsTimerClock+8]
+	add r2,r2,r12,lsr r1
+	and r12,r12,r0
+	str r12,[t9ptr,#tlcsTimerClock+8]
 
 timer2End:
 	ldrb r0,[t9ptr,#tlcsTimerCmp2]
@@ -1160,24 +1153,20 @@ noTimer2:
 	ldrb r2,[t9ptr,#tlcsUpCounter+3]
 	ldrb r1,[t9ptr,#tlcsT23Mod]
 	ands r1,r1,#0x0C
-;@	bne t3c2
 t3c0:							;@ TIMER3 case 0
 		addeq r2,r2,r5			;@ Timer2 chain
 		beq timer3End
 
 t3c2:
-	cmp r1,#0x08
-	movmi r0,#TIMER_T1_RATE		;@ TIMER3 case 1
-	moveq r0,#TIMER_T16_RATE	;@ TIMER3 case 2
-	movhi r0,#TIMER_T256_RATE	;@ TIMER3 case 3
+	add r1,r1,#3
+	mov r0,#1
+	mov r0,r0,lsl r1
 	ldr r12,[t9ptr,#tlcsTimerClock+12]
+	sub r0,r0,#1
 	add r12,r12,r6				;@ r6 = cputicks
-t3c2Loop:
-		cmp r12,r0
-		addpl r2,r2,#1
-		subspl r12,r12,r0
-		bpl t3c2Loop
-		str r12,[t9ptr,#tlcsTimerClock+12]
+	add r2,r2,r12,lsr r1
+	and r12,r12,r0
+	str r12,[t9ptr,#tlcsTimerClock+12]
 
 timer3End:
 	ldrb r0,[t9ptr,#tlcsTimerCmp3]
