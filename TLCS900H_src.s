@@ -769,9 +769,9 @@ srcMULSB:
 ;@----------------------------------------------------------------------------
 	and t9Reg,t9Reg,#0x06
 	mov t9Reg,t9Reg,lsl#1
+	ldrsb r1,[t9gprBank,t9Reg]
 	mov r0,r0,lsl#24
 	mov r0,r0,asr#24
-	ldrsb r1,[t9gprBank,t9Reg]
 	mul r0,r1,r0
 	strh r0,[t9gprBank,t9Reg]
 	t9fetch 18
@@ -779,9 +779,9 @@ srcMULSB:
 srcMULSW:
 ;@----------------------------------------------------------------------------
 	mov t9Reg,t9Reg,lsl#2
+	ldrsh r1,[t9gprBank,t9Reg]
 	mov r0,r0,lsl#16
 	mov r0,r0,asr#16
-	ldrsh r1,[t9gprBank,t9Reg]
 	mul r0,r1,r0
 	str r0,[t9gprBank,t9Reg]
 	t9fetch 26

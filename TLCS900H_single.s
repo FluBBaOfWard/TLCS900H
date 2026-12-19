@@ -175,8 +175,8 @@ sngLD8_16:					;@ 0x0A, Store immediate word in low memory.
 ;@----------------------------------------------------------------------------
 	ldrb t9Mem,[t9pc],#1
 	ldrb r0,[t9pc],#1
-	ldrb r2,[t9pc],#1
-	orr r0,r0,r2,lsl#8
+	ldrb r1,[t9pc],#1
+	orr r0,r0,r1,lsl#8
 	bl t9StoreW_mem
 	t9fetch 6
 ;@----------------------------------------------------------------------------
@@ -342,9 +342,9 @@ sngCALL24:					;@ 0x1D Call 24bit address
 ;@----------------------------------------------------------------------------
 sngCALR:					;@ 0x1E Call Relative PC+d16
 ;@----------------------------------------------------------------------------
-	ldr r0,[t9ptr,#tlcsLastBank]
 	ldrb r1,[t9pc],#1
 	ldrsb r2,[t9pc],#1
+	ldr r0,[t9ptr,#tlcsLastBank]
 	orr r2,r1,r2,lsl#8			;@ Offset
 	sub r0,t9pc,r0				;@ New pc
 	add t9pc,t9pc,r2
@@ -602,8 +602,8 @@ sngJRL_ov:					;@ 0x74 Jump Relative Long, Overflow
 ;@----------------------------------------------------------------------------
 	ldrb r0,[t9pc],#1
 	ldrsb r1,[t9pc],#1
-	orr r0,r0,r1,lsl#8
 	tst t9f,#PSR_V
+	orr r0,r0,r1,lsl#8
 	addne t9pc,t9pc,r0
 	subne t9cycles,t9cycles,#4*T9CYCLE
 	t9fetch 4
@@ -612,8 +612,8 @@ sngJRL_mi:					;@ 0x75 Jump Relative Long, Minus
 ;@----------------------------------------------------------------------------
 	ldrb r0,[t9pc],#1
 	ldrsb r1,[t9pc],#1
-	orr r0,r0,r1,lsl#8
 	tst t9f,#PSR_S
+	orr r0,r0,r1,lsl#8
 	addne t9pc,t9pc,r0
 	subne t9cycles,t9cycles,#4*T9CYCLE
 	t9fetch 4
@@ -622,8 +622,8 @@ sngJRL_z:					;@ 0x76 Jump Relative Long, Zero
 ;@----------------------------------------------------------------------------
 	ldrb r0,[t9pc],#1
 	ldrsb r1,[t9pc],#1
-	orr r0,r0,r1,lsl#8
 	tst t9f,#PSR_Z
+	orr r0,r0,r1,lsl#8
 	addne t9pc,t9pc,r0
 	subne t9cycles,t9cycles,#4*T9CYCLE
 	t9fetch 4
@@ -632,8 +632,8 @@ sngJRL_c:					;@ 0x77 Jump Relative Long, Carry
 ;@----------------------------------------------------------------------------
 	ldrb r0,[t9pc],#1
 	ldrsb r1,[t9pc],#1
-	orr r0,r0,r1,lsl#8
 	tst t9f,#PSR_C
+	orr r0,r0,r1,lsl#8
 	addne t9pc,t9pc,r0
 	subne t9cycles,t9cycles,#4*T9CYCLE
 	t9fetch 4
@@ -683,8 +683,8 @@ sngJRL_nov:					;@ 0x7C Jump Relative Long, Not Overflow
 ;@----------------------------------------------------------------------------
 	ldrb r0,[t9pc],#1
 	ldrsb r1,[t9pc],#1
-	orr r0,r0,r1,lsl#8
 	tst t9f,#PSR_V
+	orr r0,r0,r1,lsl#8
 	addeq t9pc,t9pc,r0
 	subeq t9cycles,t9cycles,#4*T9CYCLE
 	t9fetch 4
@@ -693,8 +693,8 @@ sngJRL_pl:					;@ 0x7D Jump Relative Long, Plus
 ;@----------------------------------------------------------------------------
 	ldrb r0,[t9pc],#1
 	ldrsb r1,[t9pc],#1
-	orr r0,r0,r1,lsl#8
 	tst t9f,#PSR_S
+	orr r0,r0,r1,lsl#8
 	addeq t9pc,t9pc,r0
 	subeq t9cycles,t9cycles,#4*T9CYCLE
 	t9fetch 4
@@ -703,8 +703,8 @@ sngJRL_nz:					;@ 0x7E Jump Relative Long, Not Zero
 ;@----------------------------------------------------------------------------
 	ldrb r0,[t9pc],#1
 	ldrsb r1,[t9pc],#1
-	orr r0,r0,r1,lsl#8
 	tst t9f,#PSR_Z
+	orr r0,r0,r1,lsl#8
 	addeq t9pc,t9pc,r0
 	subeq t9cycles,t9cycles,#4*T9CYCLE
 	t9fetch 4
@@ -713,8 +713,8 @@ sngJRL_nc:					;@ 0x7F Jump Relative Long, Not Carry
 ;@----------------------------------------------------------------------------
 	ldrb r0,[t9pc],#1
 	ldrsb r1,[t9pc],#1
-	orr r0,r0,r1,lsl#8
 	tst t9f,#PSR_C
+	orr r0,r0,r1,lsl#8
 	addeq t9pc,t9pc,r0
 	subeq t9cycles,t9cycles,#4*T9CYCLE
 	t9fetch 4

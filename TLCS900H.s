@@ -100,7 +100,7 @@
 #endif
 opcodeCounter:
 	.space 256*4
-#endif
+#endif // COUNT_OP_CODES
 
 #ifdef NDS
 	.section .itcm, "ax", %progbits		;@ For the NDS ARM9
@@ -134,7 +134,7 @@ tlcsLoop:
 	.string "PC %r12%"
 	.align 2
 debugContinue:
-#endif
+#endif // DEBUG
 #ifdef COUNT_OP_CODES
 	ldrb r0,[t9pc]
 	ldr r1,=opcodeCounter
@@ -144,7 +144,7 @@ debugContinue:
 	bpl dumpOpCodes
 	str r0,[r1]
 	cmp t9cycles,#0
-#endif
+#endif // COUNT_OP_CODES
 	ldrbpl t9opCode,[t9pc],#1
 	ldrpl pc,[t9ptr,t9opCode,lsl#2]
 tlcsEnd:
